@@ -10,8 +10,8 @@ Structure atomique (un seul accès à la fois) permettant la communication entre
 
 Com_master utilise com_channel internement. **Les fonctions create_channel et destroy_channel de com_channel ne devraient pas être utilisées.** Elles permettent de créer et libérer de nouveaux channels, mais ces channels n'auront aucun lien avec le master et ne seront donc pas accessibles avec get_channel (ce qui veut dire qu'ils seront inaccessibles depuis Lua).
 
-## Comment obtenir et utiliser un com_channel en Lua
-On peut maintenant utiliser directement les fonctions de lecture/écriture sans demander le channel auparavant avec get_cc. Pour cela, on passe l'id du channel à chaque fois en paramètre. Le préfixe cc_ a été rajouté aux fonctions, pour plus de clarté.  
+## Comment utiliser un com_channel en Lua
+On peut maintenant utiliser directement les fonctions de lecture/écriture sans demander le channel auparavant avec get_cc. Pour cela, on passe l'id du channel (spécifié dans le code C) à chaque fois en paramètre. Le préfixe cc_ a été rajouté aux fonctions, pour plus de clarté.  
 * Lire et écrire dans le channel avec les fonctions cc_read_... et cc_write_... .  
 Les fonctions read prennent 2 paramètres : l'id du channel, et la position en octets où lire dans le channel.  
 **Exemple** : mon_float = cc_read_float(2, 4) --lit un float à la position 4 dans le channel 2.  
